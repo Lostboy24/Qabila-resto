@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qabila — Resto, Cafe & Lounge | Sultanpur Lodhi</title>
+<meta name="description" content="Qabila Resto, Cafe & Lounge — a fireside gathering place on Kapurthala Road, Sultanpur Lodhi. Multi-cuisine dining, outdoor lounge seating, live fireplace, and grand celebrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#14110E;
+    --night-deep:#0D0B09;
+    --ember:#E2703A;
+    --ember-bright:#F2934F;
+    --brass:#C79A52;
+    --sand:#EDE3D2;
+    --sand-dim:#B9AD97;
+    --clay:#5C4A38;
+    --line: rgba(199,154,82,0.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--night);
+    color:var(--sand);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Marcellus',serif;
+    font-weight:400;
+    letter-spacing:0.02em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{display:block;max-width:100%;}
+
+  ::selection{background:var(--ember);color:var(--night-deep);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Utility ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 28px;
+    border-radius:2px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border:1px solid var(--brass);
+    transition:all .35s ease;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn-fill{background:var(--ember);border-color:var(--ember);color:var(--night-deep);}
+  .btn-fill:hover{background:var(--ember-bright);border-color:var(--ember-bright);transform:translateY(-2px);}
+  .btn-line{color:var(--sand);}
+  .btn-line:hover{background:rgba(199,154,82,0.1);transform:translateY(-2px);}
+
+  /* diamond divider - tribal motif standing in for the fireplace/tribe idea */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:0 auto;
+  }
+  .divider .diamond{
+    width:7px;height:7px;
+    background:var(--brass);
+    transform:rotate(45deg);
+  }
+  .divider .rule{
+    width:64px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--brass),transparent);
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 0;
+    background:linear-gradient(180deg, rgba(13,11,9,0.85), transparent);
+    transition:background .4s ease, padding .4s ease;
+  }
+  header.scrolled{
+    background:rgba(13,11,9,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Marcellus',serif;font-size:22px;letter-spacing:0.14em;}
+  .logo span{color:var(--ember);}
+  .nav-links{display:flex;gap:38px;font-size:13px;letter-spacing:0.06em;}
+  .nav-links a{position:relative;padding-bottom:4px;color:var(--sand-dim);transition:color .3s;}
+  .nav-links a:hover{color:var(--sand);}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ember);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:none;}
+  @media(min-width:860px){.nav-cta{display:inline-flex;}}
+  .menu-toggle{display:none;background:none;border:none;color:var(--sand);font-size:24px;cursor:pointer;}
+
+  @media(max-width:859px){
+    .nav-links{
+      position:fixed;inset:0 0 0 auto;width:78%;max-width:320px;
+      background:var(--night-deep);
+      flex-direction:column;
+      padding:100px 36px;
+      gap:28px;
+      transform:translateX(100%);
+      transition:transform .45s cubic-bezier(.7,0,.3,1);
+      border-left:1px solid var(--line);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    height:100svh;
+    min-height:640px;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(180deg, rgba(13,11,9,0.35) 0%, rgba(13,11,9,0.55) 55%, var(--night) 96%),
+      url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1800&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center 70%;
+    animation:slowzoom 26s ease-in-out infinite alternate;
+  }
+  @keyframes slowzoom{from{transform:scale(1);}to{transform:scale(1.09);}}
+
+  .ember-glow{
+    position:absolute;
+    left:50%;bottom:-10%;
+    width:900px;height:900px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(226,112,58,0.35) 0%, rgba(226,112,58,0.12) 35%, transparent 70%);
+    filter:blur(10px);
+    animation:flicker 4.5s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:0.75; transform:translateX(-50%) scale(1);}
+    30%{opacity:0.95; transform:translateX(-52%) scale(1.04);}
+    55%{opacity:0.65; transform:translateX(-48%) scale(0.98);}
+    80%{opacity:0.9; transform:translateX(-51%) scale(1.02);}
+  }
+
+  .hero-content{
+    position:relative;z-index:2;
+    width:100%;
+    padding-bottom:9vh;
+  }
+  .hero-eyebrow{
+    color:var(--brass);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(52px,10vw,132px);
+    line-height:0.92;
+    color:var(--sand);
+    text-shadow:0 4px 40px rgba(0,0,0,0.4);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--ember-bright);
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:480px;
+    font-size:16px;
+    line-height:1.7;
+    color:var(--sand-dim);
+    font-weight:300;
+  }
+  .hero-actions{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .scroll-cue{
+    position:absolute;
+    right:32px;bottom:38px;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.3em;
+    color:var(--sand-dim);
+    text-transform:uppercase;
+  }
+  .scroll-cue .line{width:1px;height:46px;background:linear-gradient(180deg,var(--brass),transparent);animation:drop 2s ease-in-out infinite;}
+  @keyframes drop{0%{opacity:0;transform:translateY(-8px);}50%{opacity:1;}100%{opacity:0;transform:translateY(8px);}}
+  @media(max-width:640px){.scroll-cue{display:none;}}
+
+  /* ---------- Section shared ---------- */
+  section{position:relative;padding:120px 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+  .section-head h2{font-size:clamp(34px,5vw,54px);margin:18px 0;}
+  .section-head p{color:var(--sand-dim);font-size:15px;line-height:1.8;}
+
+  /* ---------- Story ---------- */
+  .story{background:var(--night-deep);}
+  .story-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .story-img{
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    border-radius:2px;
+  }
+  .story-img img{width:100%;height:100%;object-fit:cover;}
+  .story-img::after{
+    content:'';position:absolute;inset:0;
+    border:1px solid var(--brass);
+    outline:1px solid rgba(13,11,9,0.5);
+    outline-offset:-14px;
+    pointer-events:none;
+  }
+  .story-text h3{font-size:clamp(28px,4vw,40px);margin-bottom:22px;line-height:1.15;}
+  .story-text p{color:var(--sand-dim);line-height:1.85;margin-bottom:18px;font-size:15.5px;}
+  .story-stats{display:flex;gap:40px;margin-top:38px;}
+  .stat-num{font-family:'Marcellus',serif;font-size:34px;color:var(--ember-bright);}
+  .stat-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sand-dim);margin-top:4px;}
+
+  @media(max-width:820px){
+    .story-grid{grid-template-columns:1fr;gap:40px;}
+    .story-img{aspect-ratio:16/10;}
+  }
+
+  /* ---------- Features (the gathering) ---------- */
+  .features{background:var(--night);}
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .feature{
+    background:var(--night);
+    padding:44px 30px;
+    transition:background .4s ease;
+  }
+  .feature:hover{background:var(--night-deep);}
+  .feature .icon{
+    width:38px;height:38px;
+    margin-bottom:22px;
+    color:var(--ember);
+  }
+  .feature h4{font-family:'Marcellus',serif;font-size:19px;margin-bottom:10px;}
+  .feature p{font-size:13.5px;color:var(--sand-dim);line-height:1.7;}
+  @media(max-width:900px){.feature-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:540px){.feature-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Menu ---------- */
+  .menu-section{background:var(--night-deep);}
+  .menu-tabs{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:56px;
+  }
+  .tab{
+    padding:10px 20px;
+    border:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--sand-dim);
+    cursor:pointer;
+    transition:all .3s ease;
+    background:transparent;
+  }
+  .tab:hover{border-color:var(--brass);color:var(--sand);}
+  .tab.active{background:var(--ember);border-color:var(--ember);color:var(--night-deep);}
+
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block;animation:fadein .5s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  .menu-list{max-width:760px;margin:0 auto;}
+  .menu-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:20px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .mi-name{font-family:'Marcellus',serif;font-size:19px;color:var(--sand);}
+  .mi-desc{font-size:13px;color:var(--sand-dim);margin-top:6px;font-weight:300;max-width:440px;}
+  .mi-dots{flex:1;border-bottom:1px dotted var(--clay);margin:0 4px 6px;min-width:20px;}
+  .mi-price{font-family:'JetBrains Mono',monospace;color:var(--brass);font-size:15px;white-space:nowrap;}
+
+  .menu-note{
+    text-align:center;
+    margin-top:48px;
+    font-size:13px;
+    color:var(--sand-dim);
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{background:var(--night);}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:220px;
+    gap:12px;
+  }
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;filter:saturate(0.9) brightness(0.92);transition:transform .6s ease, filter .6s ease;}
+  .g-item{overflow:hidden;position:relative;}
+  .g-item:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(1);}
+  .g-item.tall{grid-row:span 2;}
+  @media(max-width:900px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px;}
+  }
+
+  /* ---------- Events / Castle ---------- */
+  .castle{
+    background:var(--night-deep);
+    position:relative;
+  }
+  .castle-inner{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:70px;
+    align-items:center;
+  }
+  .castle-img{aspect-ratio:1/1;overflow:hidden;position:relative;}
+  .castle-img img{width:100%;height:100%;object-fit:cover;}
+  .castle h3{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin-bottom:22px;}
+  .castle p{color:var(--sand-dim);line-height:1.85;font-size:15.5px;margin-bottom:26px;}
+  .castle-list{list-style:none;margin-bottom:32px;}
+  .castle-list li{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 0;
+    font-size:14px;
+    color:var(--sand);
+    border-top:1px solid var(--line);
+  }
+  .castle-list li:last-child{border-bottom:1px solid var(--line);}
+  .castle-list .diamond{width:6px;height:6px;background:var(--ember);transform:rotate(45deg);flex-shrink:0;}
+  @media(max-width:860px){.castle-inner{grid-template-columns:1fr;gap:36px;}}
+
+  /* ---------- Visit ---------- */
+  .visit{
+    background:var(--night);
+    position:relative;
+  }
+  .visit-inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+  }
+  .visit-block h4{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--brass);
+    margin-bottom:14px;
+  }
+  .visit-block .big{
+    font-family:'Marcellus',serif;
+    font-size:24px;
+    line-height:1.5;
+    color:var(--sand);
+    margin-bottom:8px;
+  }
+  .visit-block .sub{color:var(--sand-dim);font-size:14px;line-height:1.8;}
+  .visit-block{margin-bottom:44px;}
+  .visit-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;}
+
+  .map-frame{
+    border:1px solid var(--line);
+    aspect-ratio:1/1;
+    overflow:hidden;
+    position:relative;
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;filter:grayscale(0.4) invert(0.92) contrast(0.9);}
+
+  @media(max-width:860px){.visit-inner{grid-template-columns:1fr;gap:20px;}}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--night-deep);
+    padding:60px 0 26px;
+    border-top:1px solid var(--line);
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;
+    padding-bottom:36px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .footer-logo{font-family:'Marcellus',serif;font-size:26px;letter-spacing:0.1em;}
+  .footer-logo span{color:var(--ember);}
+  .footer-tag{color:var(--sand-dim);font-size:13px;margin-top:10px;max-width:280px;line-height:1.7;}
+  .footer-links{display:flex;gap:50px;flex-wrap:wrap;}
+  .footer-col h5{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--brass);margin-bottom:14px;
+  }
+  .footer-col a,.footer-col p{display:block;font-size:13.5px;color:var(--sand-dim);margin-bottom:9px;transition:color .3s;}
+  .footer-col a:hover{color:var(--ember-bright);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-size:11.5px;color:var(--clay);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .footer-bottom a{color:var(--sand-dim);}
+
+  /* whatsapp floating */
+  .float-wa{
+    position:fixed;
+    right:22px;bottom:22px;
+    z-index:90;
+    width:56px;height:56px;
+    border-radius:50%;
+    background:var(--ember);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(226,112,58,0.4);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(226,112,58,0.35);}50%{box-shadow:0 8px 34px rgba(226,112,58,0.6);}}
+  .float-wa svg{width:26px;height:26px;fill:var(--night-deep);}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap">
+    <nav>
+      <div class="logo">QAB<span>I</span>LA</div>
+      <div class="nav-links" id="navLinks">
+        <a href="#story" class="nav-link">The Gathering</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#castle" class="nav-link">Celebrations</a>
+        <a href="#visit" class="nav-link">Visit</a>
+      </div>
+      <a href="https://wa.me/917888545343?text=Hi%20Qabila%2C%20I%27d%20like%20to%20reserve%20a%20table" class="btn btn-fill nav-cta">Reserve a Table</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="ember-glow"></div>
+  <div class="wrap hero-content">
+    <div class="hero-eyebrow">Sultanpur Lodhi · Punjab</div>
+    <h1>Gather<br>round the <em>fire.</em></h1>
+    <p class="hero-sub">Qabila is a resto, cafe & lounge built for long evenings — tandoor smoke, mismatched cuisines, an open flame, and a table that never quite empties.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/917888545343?text=Hi%20Qabila%2C%20I%27d%20like%20to%20reserve%20a%20table" class="btn btn-fill">Reserve a Table</a>
+      <a href="#menu" class="btn btn-line">View Menu</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-img reveal">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Warm lounge interior at Qabila">
+    </div>
+    <div class="story-text reveal">
+      <div class="eyebrow">The Gathering</div>
+      <h3 style="margin-top:16px;">A tribe, not a table booking.</h3>
+      <p>"Qabila" means tribe — a clan drawn together by something worth sharing. On Kapurthala Road, that's a live fireplace, unhurried outdoor seating, and a kitchen that moves easily between a smoking tandoor, a wok, and a pan of white sauce pasta.</p>
+      <p>Whether it's a Sunday buffet with the whole family, a quiet coffee before the highway, or a wedding ring ceremony under string lights — Qabila keeps a seat at the fire for everyone.</p>
+      <div class="story-stats">
+        <div><div class="stat-num">200+</div><div class="stat-label">Covers, Indoor & Out</div></div>
+        <div><div class="stat-num">11PM</div><div class="stat-label">Open Till Late</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Cuisines On One Menu</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What's Here</div>
+      <h2>The Qabila Experience</h2>
+      <div class="divider"><div class="rule"></div><div class="diamond"></div><div class="rule"></div></div>
+    </div>
+    <div class="feature-grid reveal">
+      <div class="feature">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2c1 4-3 5-3 9a5 5 0 0 0 10 0c0-1.5-1-2.5-1-2.5.5 2-1 3-1 3 .8-3-1-4.5-1-7 0 0-1 1.5-1 3-1-2-3-3-3-5.5z"/></svg>
+        <h4>Live Fireplace</h4>
+        <p>Pull a chair up to the open flame — the reason most people stay past dessert.</p>
+      </div>
+      <div class="feature">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 20h18M5 20V10l7-6 7 6v10M9 20v-6h6v6"/></svg>
+        <h4>Outdoor Seating</h4>
+        <p>Open-air tables under the Sultanpur Lodhi sky, string-lit through the evening.</p>
+      </div>
+      <div class="feature">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 11h16M4 11a8 8 0 0 1 16 0M4 11v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/></svg>
+        <h4>All You Can Eat</h4>
+        <p>The buffet spread — come hungry, leave slow, second helpings expected.</p>
+      </div>
+      <div class="feature">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M4 11h16"/></svg>
+        <h4>Qabila Castle</h4>
+        <p>Ring ceremonies, receptions & birthdays hosted on the banquet lawn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">From The Kitchen</div>
+      <h2>A Menu Without Borders</h2>
+      <p>North Indian tandoor, Chinese wok, and Italian comfort — all under one roof, all built for sharing.</p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="tab active" data-tab="tandoor">Tandoor & Grills</button>
+      <button class="tab" data-tab="wok">Wok & Curry</button>
+      <button class="tab" data-tab="italian">Pasta & Continental</button>
+      <button class="tab" data-tab="lounge">Fast Bites & Sips</button>
+    </div>
+
+    <div class="menu-panel active reveal" data-panel="tandoor">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div><div class="mi-name">Tandoori Chicken</div><div class="mi-desc">Charred over live coals, half or full</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹320</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Chicken Malai Tikka</div><div class="mi-desc">Cream & cheese marinated skewers</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹340</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Paneer Tikka</div><div class="mi-desc">Smoked cottage cheese, bell pepper, onion</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹260</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Seekh Kebab</div><div class="mi-desc">Hand-minced, tandoor-fired</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹300</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="wok">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div><div class="mi-name">Chilli Chicken</div><div class="mi-desc">Dry-tossed, Indo-Chinese heat</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹280</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Hot & Sour Soup</div><div class="mi-desc">Chicken or vegetable</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹150</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Veg Manchurian</div><div class="mi-desc">Gravy or dry</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹220</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Fried Rice</div><div class="mi-desc">Egg, chicken or vegetable</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹200</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="italian">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div><div class="mi-name">White Sauce Pasta</div><div class="mi-desc">Penne, cream, herb-roasted vegetables</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹260</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Arrabbiata Pasta</div><div class="mi-desc">Red chilli tomato, garlic</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹250</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Wood-Fired Pizza</div><div class="mi-desc">Margherita, farmhouse or peri peri chicken</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹300</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Loaded Nachos</div><div class="mi-desc">Cheese sauce, jalapeño, salsa</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹220</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="lounge">
+      <div class="menu-list">
+        <div class="menu-item">
+          <div><div class="mi-name">Qabila Smash Burger</div><div class="mi-desc">Double patty, cheese, house sauce</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹240</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Club Sandwich</div><div class="mi-desc">Triple-decker, fries on the side</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹210</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Fireside Mocktails</div><div class="mi-desc">Virgin mojito, blue lagoon, watermelon crush</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹150</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="mi-name">Ice Cream Sundae</div><div class="mi-desc">Three scoops, hot chocolate sauce</div></div>
+          <div class="mi-dots"></div><div class="mi-price">₹180</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu-note">₹200 – ₹1,200 per person, approx. · Prices indicative — ask your server for the full card</p>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Around The Fire</div>
+      <h2>A Look Inside Qabila</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-item tall"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=900&auto=format&fit=crop" alt="Open fire pit lounge seating"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=900&auto=format&fit=crop" alt="Tandoori chicken sizzler"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=900&auto=format&fit=crop" alt="Creamy pasta dish"></div>
+      <div class="g-item tall"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop" alt="String lights over outdoor tables"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=900&auto=format&fit=crop" alt="Smash burger with fries"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop&sat=-40" alt="Evening lounge ambiance"></div>
+    </div>
+  </div>
+</section>
+
+<section class="castle" id="castle">
+  <div class="wrap castle-inner">
+    <div class="castle-img reveal">
+      <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1000&auto=format&fit=crop" alt="Banquet lawn set up for a celebration">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Weddings & Celebrations</div>
+      <h3 style="margin-top:16px;">Host it at Qabila Castle.</h3>
+      <p>Our banquet lawn turns into a full-scale venue for ring ceremonies, receptions, birthdays, and family functions — decor, catering, and the fireplace glow all arranged around your day.</p>
+      <ul class="castle-list">
+        <li><span class="diamond"></span> Ring ceremonies & receptions</li>
+        <li><span class="diamond"></span> Birthday & anniversary parties</li>
+        <li><span class="diamond"></span> Custom buffet & live counters</li>
+        <li><span class="diamond"></span> Seating for large gatherings</li>
+      </ul>
+      <a href="https://wa.me/917888545343?text=Hi%20Qabila%2C%20I%27d%20like%20to%20enquire%20about%20booking%20Qabila%20Castle%20for%20an%20event" class="btn btn-fill">Enquire About Events</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Find Us</div>
+      <h2>Visit Qabila</h2>
+    </div>
+    <div class="visit-inner">
+      <div class="reveal">
+        <div class="visit-block">
+          <h4>Address</h4>
+          <div class="big">Kapurthala Road, near New Dana Mandi</div>
+          <div class="sub">Sultanpur Lodhi, Sultanpur Rural, Punjab 144626</div>
+        </div>
+        <div class="visit-block">
+          <h4>Hours</h4>
+          <div class="big">Open Daily · Closes 11 PM</div>
+          <div class="sub">₹200 – ₹1,200 per person, approx.</div>
+        </div>
+        <div class="visit-block">
+          <h4>Contact</h4>
+          <div class="big">078885 45343</div>
+          <div class="sub">Reservations, buffet timings & event enquiries on call or WhatsApp</div>
+          <div class="visit-actions">
+            <a href="tel:+917888545343" class="btn btn-line">Call Now</a>
+            <a href="https://wa.me/917888545343?text=Hi%20Qabila%2C%20I%27d%20like%20to%20reserve%20a%20table" class="btn btn-fill">WhatsApp Us</a>
+            <a href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x391a3db9d4ca25a5:0x77965589f430c3f" target="_blank" rel="noopener" class="btn btn-line">Get Directions</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://maps.google.com/maps?q=Qabila%20resto%2Ccafe%20%26%20lounge%2C%20Kapurthala%20Road%2C%20Sultanpur%20Lodhi%2C%20Punjab%20144626&z=15&output=embed" allowfullscreen loading="lazy" title="Qabila location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">QAB<span>I</span>LA</div>
+        <p class="footer-tag">Resto, cafe & lounge on Kapurthala Road, Sultanpur Lodhi — where the fire's always lit.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="#story">The Gathering</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#castle">Celebrations</a>
+        </div>
+        <div class="footer-col">
+          <h5>Visit</h5>
+          <p>Kapurthala Road, near New Dana Mandi</p>
+          <p>Sultanpur Lodhi, Punjab 144626</p>
+          <a href="tel:+917888545343">078885 45343</a>
+        </div>
+        <div class="footer-col">
+          <h5>Hours</h5>
+          <p>Open Daily</p>
+          <p>Until 11:00 PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Qabila Resto, Cafe & Lounge. All rights reserved.</span>
+      <span>Designed by <a href="mailto:rc070722@gmail.com">RC Agency</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/917888545343?text=Hi%20Qabila%2C%20I%27d%20like%20to%20reserve%20a%20table" class="float-wa" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile nav toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // menu tabs
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.menu-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
